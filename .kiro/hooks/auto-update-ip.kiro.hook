@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Auto Update IP on Project Start",
+  "description": "Runs update-ip.ps1 to auto-detect the current LAN IP and update reema-app/.env before starting the project, preventing Network Error issues when the machine IP changes.",
+  "version": "1",
+  "when": {
+    "type": "promptSubmit"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "powershell -ExecutionPolicy Bypass -File \"c:\\Users\\karee\\Downloads\\Library\\reema-app\\update-ip.ps1\""
+  }
+}

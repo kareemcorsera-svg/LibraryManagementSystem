@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "مكتبة ريما",
+    "slug": "reema-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#C7005A"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "sy.reema.library",
+      "infoPlist": {
+        "NSCameraUsageDescription": "نحتاج إلى الكاميرا لمسح الباركود ومساعدتك في البحث عن المنتجات"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#C7005A"
+      },
+      "package": "sy.reema.library",
+      "permissions": [
+        "CAMERA"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#C7005A",
+          "image": "./assets/splash.png",
+          "imageWidth": 200
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#667eea",
+          "sounds": ["./assets/notification.wav"],
+          "mode": "production"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "نحتاج إلى الكاميرا لمسح الباركود ومساعدتك في البحث عن المنتجات"
+        }
+      ]
+    ],
+    "scheme": "reema",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

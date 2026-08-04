@@ -1,0 +1,43 @@
+# Node / Expo
+reema-app/node_modules/
+reema-app/.expo/
+reema-app/dist/
+reema-app/.env
+
+# Web project node_modules
+rima-library-system/node_modules/
+rima-library-system/dist/
+rima-library-system/.env
+
+# .NET / Backend
+ReemaLibraryAPI/**/bin/
+ReemaLibraryAPI/**/obj/
+ReemaLibraryAPI/**/*.user
+ReemaLibraryAPI/**/*.suo
+ReemaLibraryAPI/.vs/
+
+# Android build outputs
+reema-app/android/.gradle/
+reema-app/android/app/build/
+reema-app/android/build/
+reema-app/android/app/debug.keystore
+
+# Logs & temp
+*.log
+*.tmp
+backend-error.log
+auth_procedures_output.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets — never commit
+*.env
+**/appsettings.Production.json
+FINAL_CREDENTIALS.md
+PASSWORD_FIX_FINAL.md
+
+# Large unnecessary folders
+stitch_rima_library_retail_system/
