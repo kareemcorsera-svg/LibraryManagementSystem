@@ -1,337 +1,301 @@
-# 📚 مكتبة ريما - نظام إدارة متكامل
 # Reema Library Management System
 
 <div align="center">
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
 ![Status](https://img.shields.io/badge/status-production-green.svg)
-![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20Android%20%7C%20Web-lightgrey.svg)
+![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Web-lightgrey.svg)
+![Backend](https://img.shields.io/badge/backend-ASP.NET%20Core%208-purple.svg)
+![Database](https://img.shields.io/badge/database-SQL%20Server-orange.svg)
 
-**نظام متكامل لإدارة المكتبات والقرطاسيات**
+**A full-stack retail management system for libraries and stationery stores.**
 
-[التوثيق](#-التوثيق) •
-[المميزات](#-المميزات) •
-[التثبيت](#-التثبيت) •
-[الاستخدام](#-الاستخدام) •
-[المساهمة](#-المساهمة)
+[Features](#features) • [Tech Stack](#tech-stack) • [Project Structure](#project-structure) • [Getting Started](#getting-started) • [API Overview](#api-overview)
 
 </div>
 
 ---
 
-## 🎯 نظرة عامة
+## Overview
 
-مكتبة ريما هو نظام شامل لإدارة المكتبات والقرطاسيات، مبني بأحدث التقنيات ويوفر تجربة مستخدم استثنائية للعملاء والموظفين على حد سواء.
+Reema Library Management System is a production-ready retail platform built for small-to-medium stationery and library shops. It includes a cross-platform mobile app (React Native / Expo), a RESTful backend (ASP.NET Core 8), and a SQL Server database with fully implemented stored procedures.
 
----
-
-## ✨ المميزات الرئيسية
-
-### 🛒 نقطة البيع (POS)
-- واجهة سريعة وسهلة الاستخدام
-- دعم طرق دفع متعددة (نقداً، بطاقة، تحويل)
-- حساب تلقائي للضرائب والخصومات
-- طباعة الفواتير
-
-### 📊 مسح الباركود
-- مسح ضوئي بالكاميرا
-- إدخال يدوي كخيار بديل
-- دعم 7 أنواع من الباركود
-- بحث فوري في قاعدة البيانات
-- تكامل كامل مع نقطة البيع
-
-### 🖼️ معرض الصور المتعددة
-- صور متعددة لكل منتج (حتى 10)
-- صورة رئيسية + صور عادية + صور بديلة (Variants)
-- معرض احترافي قابل للتمرير
-- عرض بالحجم الكامل
-- نص بديل وتعليقات
-
-### 🌙 الوضع الداكن
-- تبديل سهل بنقرة واحدة
-- نظام ألوان متناسق 100%
-- دعم شامل لجميع الشاشات
-- 5 ألوان للعلامة التجارية
-- توفير البطارية على OLED
-- مريح للعين في الإضاءة المنخفضة
-
-### 📦 إدارة المخزون
-- تتبع المخزون في الوقت الفعلي
-- تنبيهات المخزون المنخفض
-- إدارة الفئات والمنتجات
-- صور المنتجات
-- SKU وباركود
-
-### 👥 إدارة العملاء والموردين
-- ملفات تعريف كاملة
-- سجل المشتريات
-- برنامج الولاء
-- إدارة الديون
-
-### 📊 التقارير والتحليلات
-- تقارير المبيعات اليومية والشهرية
-- تحليل الأرباح والخسائر
-- أداء الموظفين
-- أفضل العملاء والمنتجات
-- تقارير المخزون
-
-### 🔔 نظام الإشعارات
-- إشعارات المخزون المنخفض
-- ملخص المبيعات اليومي
-- تذكيرات مخصصة
-- سجل الإشعارات
-
-### 🖨️ طباعة الفواتير
-- فواتير احترافية بالعربية
-- تصدير PDF
-- مشاركة الفواتير
-- معلومات ضريبية
+The system covers the complete retail workflow: point-of-sale, inventory management, customer loyalty, supplier tracking, financial reporting, and invoice generation.
 
 ---
 
-## 🏗️ التقنيات المستخدمة
+## Features
 
-### Frontend
-- **React Native** - تطبيق موبايل عبر المنصات
-- **Expo** - تطوير سريع ونشر سهل
-- **TypeScript** - كود آمن من الأخطاء
-- **Zustand** - إدارة الحالة
-- **TanStack Query** - إدارة البيانات
-- **NativeWind** - تصميم سريع
+### Point of Sale (POS)
+- Fast product grid with real-time stock filtering
+- Barcode scanner integration (camera + manual input)
+- Multi-payment support: cash, card, bank transfer
+- Customer picker with loyalty point attribution
+- Automatic tax calculation (configurable rate)
+- Cart persistence across app restarts (AsyncStorage)
+- Stock validation — prevents selling more than available
 
-### Backend
-- **ASP.NET Core 8.0** - API قوي وسريع
-- **SQL Server** - قاعدة بيانات موثوقة
-- **Dapper** - ORM خفيف وسريع
-- **JWT** - مصادقة آمنة
-- **Stored Procedures** - أداء محسّن
+### Inventory Management
+- Real-time stock tracking with low-stock alerts
+- Manual stock adjustments (add / remove / set absolute)
+- Inventory movement logs with filter by type
+- In-app notification banners on stock drop
+- Low-stock threshold per product
+
+### Sales & Invoices
+- Full invoice lifecycle: created → completed → refunded
+- Refund flow restores stock and reverses customer totals
+- PDF generation and share sheet integration
+- Invoice list with period filter (week / month / 3 months / all)
+- Invoice number generated atomically via SQL SEQUENCE
+
+### Customer Management
+- Full CRUD with search (name, phone, email — case-insensitive)
+- Membership tiers: new / silver / gold / platinum
+- Loyalty points earned automatically on purchase
+- Total purchase history per customer
+
+### Supplier Management
+- Full CRUD with contact person, phone, email, address
+- Tags, status (active / inactive / suspended)
+- Debt tracking per supplier
+
+### Reporting & Analytics
+- Dashboard KPIs: today's sales, monthly sales, profit, low-stock count
+- Weekly sales trend bar chart
+- Top products by quantity and revenue
+- Category breakdown with percentage bars
+- Period filter: today / week / month / year
+- Detailed reports: sales, profit & loss, employee performance, top customers
+- Low-stock report
+
+### Product Management
+- Full CRUD with SKU, barcode, category, price, cost, unit
+- Multi-image gallery (up to 10 images per product)
+- Main image + gallery + variant images
+- Duplicate name/SKU prevention at database level
+- Soft delete — products are never permanently removed
+
+### User Management & Security
+- Three roles: Administrator, Manager, Cashier (Inventory Manager)
+- JWT authentication with refresh tokens
+- Admin-only login via secret 5-tap gesture on logo
+- Regular staff use standard login form
+- Change password from profile screen
+- Employee ID injected server-side from JWT — clients cannot spoof
+
+### In-App Notifications
+- Notification banner (slide-in, auto-dismiss) — no push services required
+- Fires on low stock after every sale or manual adjustment
+- Notification history with unread badge
+- Mark-all-read on bell tap
+
+### Exchange Rate Widget
+- Live USD/SYP rate from public API (cached 30 minutes)
+- Manual rate entry — persists indefinitely until cleared
+- Currency converter (SYP ↔ USD) with quick-reference values
 
 ---
 
-## 📁 هيكل المشروع
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Mobile App | React Native 0.81, Expo SDK 54 |
+| Language | TypeScript |
+| State Management | Zustand (with AsyncStorage persistence) |
+| Navigation | Expo Router (file-based) |
+| Styling | NativeWind + custom theme system |
+| HTTP Client | Axios |
+| Backend | ASP.NET Core 8 (.NET 10) |
+| ORM | Dapper |
+| Database | SQL Server Express (47 stored procedures) |
+| Authentication | JWT (access + refresh tokens), BCrypt |
+| Image Upload | Local filesystem via ASP.NET static files |
+
+---
+
+## Project Structure
 
 ```
-Library/
-├── reema-app/                    # Frontend (React Native)
-│   ├── app/                      # Screens & Navigation
-│   ├── components/              # Reusable Components
-│   ├── services/                # API Services
-│   ├── store/                   # State Management
-│   ├── theme/                   # Styling & Theme
-│   └── types/                   # TypeScript Types
+LibraryManagementSystem/
+├── reema-app/                        # React Native mobile app
+│   ├── app/                          # Expo Router screens
+│   │   ├── (auth)/                   # Login, Register
+│   │   ├── (tabs)/                   # Dashboard, Products, Sales, Customers, More
+│   │   ├── invoices/                 # Invoice list & detail
+│   │   ├── products/                 # Product detail & form
+│   │   ├── customers/                # Customer detail & form
+│   │   ├── suppliers/                # Supplier list, detail & form
+│   │   ├── inventory.tsx             # Inventory management
+│   │   ├── reports.tsx               # Reports screen
+│   │   └── reports-detailed/         # Detailed report screens
+│   ├── components/                   # Reusable UI components
+│   ├── services/                     # API service layer
+│   ├── store/                        # Zustand stores
+│   ├── theme/                        # Colors, spacing, typography, dark mode
+│   ├── hooks/                        # Custom hooks
+│   └── utils/                        # Helpers (currency, date, stock)
 │
-├── ReemaLibraryAPI/             # Backend (ASP.NET Core)
-│   ├── ReemaLibrary.API/        # API Controllers
-│   ├── ReemaLibrary.Core/       # Business Logic
-│   └── ReemaLibrary.Infrastructure/ # Data Access
+├── ReemaLibraryAPI/                  # ASP.NET Core backend
+│   ├── ReemaLibrary.API/             # Controllers, middleware, program entry
+│   ├── ReemaLibrary.Core/            # Entities, DTOs, interfaces
+│   └── ReemaLibrary.Infrastructure/ # Repositories, services (Dapper)
 │
-└── ReemaLibraryDB/              # Database Scripts
-    └── *.sql                    # Tables & Procedures
+├── ReemaLibraryDB/                   # SQL Server scripts
+│   ├── 01_Auth_Module.sql
+│   ├── 05_Products_Module.sql
+│   ├── 06_Customers_Module.sql
+│   ├── 07_Suppliers_Module.sql
+│   ├── 08_Sales_Module.sql
+│   ├── 09_Reports_Module.sql
+│   ├── 10_Inventory_Module.sql
+│   └── fix_*.sql                     # Incremental fix scripts
+│
+└── rima-library-system/              # React web app (in development)
 ```
 
 ---
 
-## 🚀 التثبيت
+## Getting Started
 
-### المتطلبات
-- Node.js 16+
-- .NET 8.0 SDK
-- SQL Server 2019+
-- Android Studio أو Xcode
+### Prerequisites
 
-### خطوات التثبيت
+- Node.js 18+
+- .NET 8 SDK
+- SQL Server Express 2019+
+- Expo Go app (for development) or Android Studio (for APK build)
 
-#### 1. Database
+### 1. Database Setup
+
+Run all scripts in `ReemaLibraryDB/` in order (01 through 11) against your SQL Server instance.
+
 ```sql
--- قم بتشغيل جميع السكريبتات في ReemaLibraryDB/
--- بالترتيب من 01 إلى 09
+-- Example using sqlcmd:
+sqlcmd -S .\SQLEXPRESS -d master -i ReemaLibraryDB/01_Auth_Module.sql
+-- Repeat for each numbered script
 ```
 
-#### 2. Backend
+Then run the fix scripts to apply stored procedure improvements:
+
 ```bash
-cd ReemaLibraryAPI/ReemaLibrary.API
-dotnet restore
-dotnet run
+# Run all fix_*.sql files for production-ready stored procedures
 ```
 
-#### 3. Frontend
+### 2. Backend
+
+```bash
+cd ReemaLibraryAPI
+dotnet restore
+dotnet run --project ReemaLibrary.API --launch-profile http
+# API listens on http://0.0.0.0:5000
+```
+
+Update the connection string in `ReemaLibraryAPI/ReemaLibrary.API/appsettings.json`:
+
+```json
+{
+  "ConnectionStrings": {
+    "ReemaLibraryDB": "Server=.\\SQLEXPRESS;Database=ReemaLibraryDB;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
+}
+```
+
+### 3. Mobile App
+
 ```bash
 cd reema-app
 npm install --legacy-peer-deps
-npx expo run:android  # أو ios
 ```
 
----
+Set the API URL in `reema-app/.env`:
 
-## 📖 الاستخدام
+```env
+EXPO_PUBLIC_API_URL=http://<YOUR_LAN_IP>:5000/api
+```
 
-### للمستخدمين
-1. افتح التطبيق
-2. سجّل الدخول بحسابك
-3. استخدم نقطة البيع لإجراء المبيعات
-4. امسح الباركود للبحث السريع
-5. راجع التقارير والإحصائيات
+> **Tip:** Run `reema-app/update-ip.ps1` to auto-detect your LAN IP and update `.env`.
 
-### للمطورين
-راجع الأدلة التالية:
-- [دليل البدء السريع](اقرأني.txt)
-- [دليل المطور](BARCODE_DEV_GUIDE.md)
-- [دليل الاختبار](TESTING_GUIDE.md)
+```bash
+npx expo start
+# Scan QR code with Expo Go, or:
+npx expo run:android   # for a full development build
+```
 
----
+### Default Credentials
 
-## 📚 التوثيق
+| Username | Password | Role |
+|----------|----------|------|
+| `admin` | `Admin@123` | Administrator |
+| `reema` | *(set in DB)* | Cashier |
 
-### الأدلة الأساسية
-- [📄 النسخة النهائية](النسخة-النهائية.txt) - ملخص شامل
-- [📄 حالة المشروع](PROJECT_STATUS.md) - جميع الميزات
-- [📄 ملخص التطوير](SUMMARY.md) - ملخص الجلسة
-
-### ميزة الباركود
-- [📄 نظرة عامة](BARCODE_README.md)
-- [📄 البدء السريع](BARCODE_QUICKSTART.md)
-- [📄 دليل كامل](BARCODE_FEATURE.md)
-- [📄 التثبيت](BARCODE_SETUP.md)
-- [📄 دليل المطور](BARCODE_DEV_GUIDE.md)
-
-### ميزة معرض الصور
-- [📄 دليل كامل](PRODUCT_IMAGES_FEATURE.md)
-- [📄 ملخص سريع](تم-اضافة-معرض-الصور.txt)
-
-### ميزة الوضع الداكن
-- [🌙 دليل شامل](DARK_MODE_FEATURE.md)
-- [📄 ملخص سريع](تم-اضافة-الوضع-الداكن.txt)
-
-### الاختبار
-- [📄 دليل الاختبار](TESTING_GUIDE.md)
+> The `admin` account is only accessible via the **secret login** (tap the logo 5 times on the login screen).
 
 ---
 
-## 🎨 Screenshots
+## API Overview
 
-### نقطة البيع
-<div align="center">
-  <i>واجهة سريعة وسهلة للبيع اليومي</i>
-</div>
+The backend exposes a RESTful API at `/api`. All endpoints require a JWT bearer token except `/api/auth/login` and `/api/auth/register`.
 
-### مسح الباركود
-<div align="center">
-  <i>مسح سريع للمنتجات باستخدام الكاميرا</i>
-</div>
-
-### معرض الصور
-<div align="center">
-  <i>عرض احترافي لصور المنتج المتعددة</i>
-</div>
+| Resource | Endpoints |
+|----------|-----------|
+| Auth | `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, `POST /auth/change-password` |
+| Products | `GET/POST /products`, `GET/PUT/DELETE /products/{id}`, `GET /products/categories` |
+| Customers | `GET/POST /customers`, `GET/PUT/DELETE /customers/{id}` |
+| Suppliers | `GET/POST /suppliers`, `GET/PUT/DELETE /suppliers/{id}` |
+| Sales | `GET/POST /sales`, `GET /sales/{id}`, `POST /sales/{id}/refund` |
+| Inventory | `GET /inventory/products`, `GET /inventory/logs`, `POST /inventory/adjust` |
+| Reports | `GET /reports/dashboard`, `GET /reports/sales-trend`, `GET /reports/top-products`, `GET /reports/category-stats`, `GET /reports/profit-loss`, `GET /reports/employees`, `GET /reports/low-stock` |
+| Images | `GET/POST /products/{id}/images`, `DELETE /products/{id}/images/{imageId}` |
 
 ---
 
-## 🔄 Changelog
+## Database Design
 
-### [1.0.0] - 2026-07-24
+The database uses **47 stored procedures** for all data access — no raw SQL in application code. Key design decisions:
 
-#### Added
-- ✨ مسح الباركود بالكاميرا
-- ✨ معرض الصور المتعددة
-- ✨ صور بديلة للألوان والأحجام
-- ✨ عرض الصورة بالحجم الكامل
-- ✨ إدخال يدوي للباركود
-- ✨ دعم 7 أنواع من الباركود
-- ✨ وضع داكن مريح للعين
-- ✨ 5 ألوان للعلامة التجارية
-
-#### Improved
-- 🚀 أداء محسّن للبحث
-- 🎨 واجهة أفضل للمعرض
-- 📱 دعم أفضل للأجهزة المختلفة
-- 🌙 StatusBar ديناميكي يتكيف مع الوضع
+- Soft deletes on all entities (`IsDeleted` flag)
+- UTC timestamps via `SYSUTCDATETIME()`
+- Atomic invoice numbering via `CREATE SEQUENCE`
+- Stock validation inside `usp_CreateSale` — overselling is impossible at the database level
+- Full refund support via `usp_RefundSale` — restores stock and reverses customer totals atomically
 
 ---
 
-## 🤝 المساهمة
+## Role Permissions
 
-نرحب بالمساهمات! يرجى اتباع الخطوات التالية:
-
-1. Fork المشروع
-2. أنشئ فرع للميزة (`git checkout -b feature/AmazingFeature`)
-3. Commit التغييرات (`git commit -m 'Add AmazingFeature'`)
-4. Push للفرع (`git push origin feature/AmazingFeature`)
-5. افتح Pull Request
-
----
-
-## 📝 الترخيص
-
-هذا المشروع خاص بـ **مكتبة ريما**.
+| Action | Administrator | Manager | Cashier |
+|--------|:---:|:---:|:---:|
+| Create sale | ✅ | ✅ | ✅ |
+| View all data | ✅ | ✅ | ✅ |
+| Add/edit products | ✅ | ✅ | ❌ |
+| Adjust inventory | ✅ | ✅ | ✅ |
+| Delete products/customers/suppliers | ✅ | ❌ | ❌ |
+| Refund invoices | ✅ | ✅ | ❌ |
+| Update sale status | ✅ | ✅ | ❌ |
 
 ---
 
-## 👥 الفريق
+## Roadmap
 
-- **فريق التطوير** - التطوير والتوثيق
-- **فريق الاختبار** - ضمان الجودة
-- **فريق التصميم** - واجهة المستخدم
-
----
-
-## 📞 الدعم
-
-### للمساعدة
-- 📧 البريد الإلكتروني: support@reemalibrary.com
-- 💬 الدعم الفني: +963-XXX-XXXX
-
-### الروابط المفيدة
-- [التوثيق الكامل](#-التوثيق)
-- [دليل الاختبار](TESTING_GUIDE.md)
-- [حل المشاكل](BARCODE_FEATURE.md#حل-المشاكل)
+- [ ] Web dashboard (React, in progress — `rima-library-system/`)
+- [ ] Android APK build via `expo run:android`
+- [ ] Push notifications (requires EAS / development build)
+- [ ] Barcode label printing
+- [ ] Automatic daily sales summary
+- [ ] Multi-store / multi-branch support
 
 ---
 
-## 🙏 شكر وتقدير
+## License
 
-شكراً لجميع من ساهم في تطوير هذا النظام:
-- React Native Community
-- Expo Team
-- ASP.NET Core Team
-
----
-
-## 📊 الإحصائيات
-
-- **المميزات:** 8 مميزات كاملة
-- **أسطر الكود:** ~7,000 سطر
-- **الملفات:** 105+ ملف
-- **التوثيق:** 18+ دليل
-- **الاختبارات:** 22+ test case
-
----
-
-## 🚧 الخطوات القادمة
-
-- [ ] وضع تلقائي للـ Dark Mode (يتبع إعدادات النظام)
-- [ ] جدولة الوضع الداكن (تفعيل تلقائي مساءً)
-- [ ] مولد الباركود
-- [ ] طباعة ملصقات الباركود
-- [ ] Drag & Drop للصور
-- [ ] ضغط الصور التلقائي
-- [ ] 360° Product View
-- [ ] AI للتعرف على المنتجات
+This project is proprietary software developed for **Reema Library**, Al-Sweida, Syria.  
+All rights reserved.
 
 ---
 
 <div align="center">
 
-## 🎉 شكراً لاستخدامك مكتبة ريما!
-
-**صُنع بـ ❤️ في سوريا**
-
-[![Made with Love](https://img.shields.io/badge/Made%20with-❤️-red.svg)](https://github.com)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com)
-
----
-
-**التاريخ:** 24 يوليو 2026  
-**الإصدار:** 1.0.0  
-**الحالة:** ✅ جاهز للإنتاج
+Built with ❤️ · React Native · ASP.NET Core · SQL Server
 
 </div>
